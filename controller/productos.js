@@ -27,18 +27,16 @@ export const postProductos = async (req, res) => {
       activo,
       created_at,
     ]);
-    return res
-      .status(201)
-      .json({
-        msg: "Producto agregado a la DB",
-        id: resultado.insertId,
-        nombre,
-        descripcion,
-        precio,
-        stock,
-        activo,
-        created_at,
-      });
+    return res.status(201).json({
+      msg: "Producto agregado a la DB",
+      id: resultado.insertId,
+      nombre,
+      descripcion,
+      precio,
+      stock,
+      activo,
+      created_at,
+    });
   } catch (error) {
     return res.status(500).json({ error: "Error al registrar el producto" });
   }
@@ -58,17 +56,15 @@ export const putProductos = async (req, res) => {
     activo,
     id,
   ]);
-  return res
-    .status(200)
-    .json({
-      msg: "Producto actualizado",
-      id,
-      nombre,
-      descripcion,
-      precio,
-      stock,
-      activo,
-    });
+  return res.status(200).json({
+    msg: "Producto actualizado",
+    id,
+    nombre,
+    descripcion,
+    precio,
+    stock,
+    activo,
+  });
 };
 
 export const deleteProductos = async (req, res) => {
@@ -77,5 +73,5 @@ export const deleteProductos = async (req, res) => {
   const consulta = "DELETE FROM productos WHERE id=?";
   const [resultado] = await db.query(consulta, [id]);
 
-  return res.status(200).send("Producto borrado correctamente");
+  return res.status(204).send("Producto borrado correctamente");
 };

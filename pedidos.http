@@ -1,0 +1,16 @@
+@url = http://localhost:3000
+
+POST {{url}}/pedidos
+Content-Type: application/json
+
+{
+    "cliente_id": "",
+    "estado": "",
+    "detalles": [
+        {
+            "producto_id": "",
+            "cantidad": "",
+            "precio_unitario": "",
+        }
+    ]
+}

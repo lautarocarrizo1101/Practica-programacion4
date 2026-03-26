@@ -19,16 +19,14 @@ export const postClientes = async (req, res) => {
       direccion,
     ]);
 
-    return res
-      .status(201)
-      .json({
-        msg: "Cliente agregado a la DB",
-        id: resultado.insertId,
-        nombre,
-        email,
-        telefono,
-        direccion,
-      });
+    return res.status(201).json({
+      msg: "Cliente agregado a la DB",
+      id: resultado.insertId,
+      nombre,
+      email,
+      telefono,
+      direccion,
+    });
   } catch (error) {
     return res.status(500).json({ error: "Error al registrar el cliente" });
   }
