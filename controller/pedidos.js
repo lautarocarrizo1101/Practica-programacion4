@@ -28,14 +28,6 @@ export const postPedidos = async (req, res) => {
       return res.status(404).send("El cliente no existe");
     }
 
-    /*const consultaExistenciaMed = "SELECT * FROM medicos WHERE id=?";
-        const [resultExistenciaMed] = await db.query(consultaExistenciaMed, [
-          id_medico,
-        ]);
-        if (resultExistenciaMed < 1) {
-          return res.status(404).send("El medico no existe");
-        } */
-
     let total = 0;
 
     for (const item of detalles) {
